@@ -3,116 +3,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estudio de Realismo Digital | Portfolio Profesional</title>
-    <!-- Tailwind CSS desde CDN (Sin instalación) -->
+    <title>Mastering Realism | Asesoría Fotográfica e Hiperrealismo</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Iconos FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .gradient-text { background: linear-gradient(90deg, #60a5fa, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .btn-glow:hover { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-image {
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        input, textarea, select {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: #fff !important;
+            outline: none;
+        }
+
+        .success-message {
+            display: none;
+            background: #1a472a;
+            color: #4ade80;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .error-message {
+            display: none;
+            background: #471a1a;
+            color: #f87171;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+        .admin-table th {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: #666;
+            padding: 12px;
+            text-align: left;
+        }
+        .admin-table td {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 16px;
+            font-size: 0.85rem;
+        }
+        .admin-table tr td:first-child { border-radius: 8px 0 0 8px; }
+        .admin-table tr td:last-child { border-radius: 0 8px 8px 0; }
     </style>
 </head>
-<body class="bg-[#020617] text-slate-100">
+<body>
 
     <!-- Navegación -->
-    <nav class="fixed w-full z-50 glass top-0">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex items-center justify-between h-20">
-                <div class="font-bold text-2xl tracking-tighter gradient-text">REALISMO DIGITAL</div>
-                <div class="hidden md:flex space-x-8 text-sm font-medium">
-                    <a href="#inicio" class="hover:text-blue-400 transition-colors">Inicio</a>
-                    <a href="#contacto" class="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-full transition-all btn-glow">Presupuesto</a>
-                </div>
+    <nav class="fixed w-full z-50 glass-card border-none bg-black/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tighter uppercase">Visual<span class="text-gray-500">Mastery</span></div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest text-gray-400">
+                <a href="#inicio" class="hover:text-white transition">Inicio</a>
+                <a href="#metodologia" class="hover:text-white transition">Metodología</a>
+                <a href="#servicios" class="hover:text-white transition">Servicios</a>
+                <a href="#contacto" class="hover:text-white transition">Contacto</a>
             </div>
+            <a href="#contacto" class="bg-white text-black px-5 py-2 text-xs font-bold uppercase tracking-tighter hover:bg-gray-200 transition">Consultoría</a>
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section id="inicio" class="pt-40 pb-20 px-6 min-h-screen flex items-center">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">Visuales que <span class="gradient-text">cobran vida</span></h1>
-                <p class="text-slate-400 text-lg mb-8">Renderizado hiperrealista para proyectos de arquitectura y diseño de alta gama. Sin complicaciones, directo a la nube.</p>
-                <a href="#contacto" class="inline-block bg-white text-slate-900 font-bold px-10 py-4 rounded-xl hover:bg-slate-200 transition-all">Iniciar Proyecto</a>
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1492691523567-6170f0295dbd?auto=format&fit=crop&q=80&w=2070" alt="[Imagen de Fotografía Profesional]" class="w-full h-full object-cover hero-image opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-[#0a0a0a]"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-4xl">
+            <h1 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter leading-none">EL ARTE DE LA <br><span class="gradient-text">PERFECCIÓN VISUAL</span></h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">Especialistas en la creación de imágenes que desafían la realidad. Elevamos tu flujo de trabajo al estándar de la fotografía cinematográfica.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#metodologia" class="border border-white/20 px-8 py-4 hover:bg-white hover:text-black transition duration-300 uppercase text-xs tracking-widest font-bold">Descubrir Método</a>
+                <a href="#contacto" class="bg-white text-black px-8 py-4 hover:bg-gray-200 transition duration-300 uppercase text-xs tracking-widest font-bold">Iniciar Proyecto</a>
             </div>
-            <div class="rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
-                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1000" alt="Interior moderno">
+        </div>
+    </section>
+
+    <!-- Metodología -->
+    <section id="metodologia" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-8 uppercase tracking-tighter">Nuestra Metodología <br><span class="text-gray-500 font-light">Ciencia y Estética</span></h2>
+                <p class="text-gray-400 mb-6 leading-relaxed">No solo renderizamos; aplicamos física óptica, teoría del color avanzada y principios de micro-detalle facial para que cada píxel cuente una historia real.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check text-white mt-1"></i>
+                        <span><strong>Micro-texturizado:</strong> Simulación de poros, imperfecciones y vello real.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check text-white mt-1"></i>
+                        <span><strong>Subsurface Scattering:</strong> Comportamiento real de la luz bajo la piel.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check text-white mt-1"></i>
+                        <span><strong>Óptica de Lente:</strong> Simulación precisa de aberraciones cromáticas y profundidad de campo.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1542038783-0addec3cda46?auto=format&fit=crop&q=80&w=1000" alt="[Imagen de Lente de Cámara]" class="rounded-lg shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=1000" alt="[Imagen de Fotografía]" class="rounded-lg shadow-2xl mt-8">
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-[#0f0f0f]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold uppercase tracking-tighter mb-4">Servicios Especializados</h2>
+                <div class="h-1 w-20 bg-white mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-10">
+                    <i class="fas fa-user-circle text-3xl mb-6 text-gray-400"></i>
+                    <h3 class="text-xl font-bold mb-4">Retrato Hiperrealista</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Asesoría para lograr rostros humanos con porosidad real, reflejos en el iris y tensiones musculares creíbles.</p>
+                </div>
+                <div class="glass-card p-10">
+                    <i class="fas fa-city text-3xl mb-6 text-gray-400"></i>
+                    <h3 class="text-xl font-bold mb-4">Arquitectura Viva</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Transformamos renders fríos en espacios con atmósfera, desgaste natural y luz coherente según la hora del día.</p>
+                </div>
+                <div class="glass-card p-10">
+                    <i class="fas fa-cat text-3xl mb-6 text-gray-400"></i>
+                    <h3 class="text-xl font-bold mb-4">Biometría Animal</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Configuración de sistemas de pelaje (grooming) y plumas con comportamiento dinámico y brillo realista.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Contacto -->
-    <section id="contacto" class="py-24 bg-[#030a1c]">
-        <div class="max-w-3xl mx-auto px-6">
-            <div class="glass p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden">
-                <div class="text-center mb-10">
-                    <h2 class="text-4xl font-bold mb-4">Contáctanos</h2>
-                    <p class="text-slate-400">Tus datos se sincronizarán automáticamente con el panel de administración.</p>
-                </div>
-
-                <form id="contactForm" class="space-y-5">
-                    <div class="grid md:grid-cols-2 gap-5">
-                        <input type="text" id="nombre" required placeholder="Tu nombre" class="w-full bg-slate-900/50 border border-slate-700 rounded-2xl px-5 py-4 focus:border-blue-500 outline-none">
-                        <input type="email" id="email" required placeholder="Tu email" class="w-full bg-slate-900/50 border border-slate-700 rounded-2xl px-5 py-4 focus:border-blue-500 outline-none">
-                    </div>
-                    <select id="servicio" class="w-full bg-slate-900/50 border border-slate-700 rounded-2xl px-5 py-4 focus:border-blue-500 outline-none">
-                        <option>Render Interior</option>
-                        <option>Render Exterior</option>
-                        <option>Modelado 3D</option>
-                    </select>
-                    <textarea id="mensaje" required rows="4" placeholder="Cuéntanos sobre tu proyecto..." class="w-full bg-slate-900/50 border border-slate-700 rounded-2xl px-5 py-4 focus:border-blue-500 outline-none"></textarea>
+    <section id="contacto" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="glass-card p-12 rounded-3xl grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6 tracking-tighter uppercase">¿Listo para elevar tu estándar?</h2>
+                    <p class="text-gray-400 mb-8">Cuéntanos sobre tu proyecto. Analizamos tu flujo de trabajo actual y te ayudamos a cruzar el umbral del realismo absoluto.</p>
                     
-                    <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-5 rounded-2xl transition-all shadow-lg shadow-blue-900/40">
-                        Enviar Mensaje
-                    </button>
-                </form>
-
-                <div id="successMsg" class="hidden text-center py-10">
-                    <div class="text-6xl text-green-500 mb-4"><i class="fas fa-check-circle"></i></div>
-                    <h3 class="text-2xl font-bold">¡Mensaje Enviado!</h3>
-                    <p class="text-slate-400 mt-2">Hemos recibido tu solicitud correctamente.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 glass-card rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase">Email</p>
+                                <p class="text-sm font-bold">studio@visualmastery.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 glass-card rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase">Ubicación</p>
+                                <p class="text-sm font-bold">Madrid, España | Global</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+                
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Nombre Completo</label>
+                            <input type="text" id="nombre" name="nombre" required class="w-full p-4 rounded-lg" placeholder="Ej. Alexander Pierce">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Email Corporativo</label>
+                            <input type="email" id="email" name="email" required class="w-full p-4 rounded-lg" placeholder="alex@empresa.com">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Tipo de Proyecto</label>
+                            <select id="tipo" name="tipo" class="w-full p-4 rounded-lg bg-black text-white border border-white/10">
+                                <option value="Asesoría de Retratos">Asesoría de Retratos</option>
+                                <option value="Visualización Arquitectónica">Visualización Arquitectónica</option>
+                                <option value="Animales y Criaturas">Animales y Criaturas</option>
+                                <option value="Consultoría de Iluminación">Consultoría de Iluminación</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required class="w-full p-4 rounded-lg" placeholder="Describe brevemente tus necesidades..."></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-white text-black py-4 font-bold uppercase tracking-widest text-xs hover:bg-gray-200 transition">Enviar Solicitud</button>
+                    </div>
+                    <div id="successMsg" class="success-message">
+                        <i class="fas fa-check-circle mr-2"></i> ¡Solicitud enviada! Procesando mediante Make...
+                    </div>
+                    <div id="errorMsg" class="error-message">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> Error al conectar con el Webhook de Make.
+                    </div>
+                </form>
             </div>
         </div>
     </section>
 
-    <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbznQvwzNtG8VrGMGSJMfE538iyfrOanGPhtEZK_5k6SCpyPYNMeWKintRKoywHx6OjG/exec';
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 text-center text-gray-600">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-artstation"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-vimeo-v"></i></a>
+            </div>
+            <p class="text-xs uppercase tracking-widest">&copy; 2024 Visual Mastery. Todos los derechos reservados.</p>
+        </div>
+    </footer>
 
-        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    <script>
+        // URL de tu Webhook en Make
+        const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/ohouot463zzcpx97nja197qp05r061vs';
+
+        async function handleSubmit(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
-            btn.disabled = true;
-            btn.innerText = 'Enviando...';
+            const success = document.getElementById('successMsg');
+            const error = document.getElementById('errorMsg');
+            
+            success.style.display = 'none';
+            error.style.display = 'none';
 
-            const payload = {
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ENVIANDO A MAKE...';
+            btn.disabled = true;
+
+            const formData = {
                 nombre: document.getElementById('nombre').value,
                 email: document.getElementById('email').value,
-                servicio: document.getElementById('servicio').value,
-                mensaje: document.getElementById('mensaje').value
+                tipo: document.getElementById('tipo').value,
+                mensaje: document.getElementById('mensaje').value,
+                timestamp: new Date().toISOString(),
+                fuente: 'Formulario Web'
             };
 
             try {
-                // Envío mediante POST (no-cors es necesario para Google Apps Script)
-                await fetch(SCRIPT_URL, {
+                // Envío de datos a Make
+                const response = await fetch(MAKE_WEBHOOK_URL, {
                     method: 'POST',
-                    mode: 'no-cors',
-                    cache: 'no-cache',
-                    body: JSON.stringify(payload)
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
                 });
 
-                this.classList.add('hidden');
-                document.getElementById('successMsg').classList.remove('hidden');
+                if (response.ok) {
+                    btn.style.display = 'none';
+                    success.style.display = 'block';
+                    document.getElementById('contactForm').reset();
+                } else {
+                    throw new Error('Respuesta no satisfactoria del servidor');
+                }
+                
             } catch (err) {
-                console.error(err);
+                console.error('Error:', err);
+                btn.innerHTML = 'REINTENTAR ENVÍO';
                 btn.disabled = false;
-                btn.innerText = 'Error al enviar. Reintente.';
+                error.style.display = 'block';
             }
-        });
+        }
     </script>
 </body>
 </html>
